@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Totally Professional Website</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow: hidden;
+      color: #111;
+      background: linear-gradient(180deg, #f7f7f7, #e9eef5);
+      transition: background 0.6s ease, color 0.6s ease;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+    }
+
+    .card {
+      width: min(700px, 92vw);
+      background: white;
+      border-radius: 24px;
+      padding: 40px 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      text-align: center;
+      transition: transform 0.4s ease, background 0.5s ease, color 0.5s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #eef3ff;
+      color: #345;
+      font-weight: 700;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height: 0.95;
+    }
+
+    p {
+      margin: 0 auto;
+      max-width: 520px;
+      font-size: 1.08rem;
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    .status {
+      margin-top: 22px;
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    .bar {
+      width: min(420px, 80%);
+      height: 14px;
+      background: #e8edf3;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 16px auto 0;
+      border: 1px solid #d7dee8;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6aa6ff, #91d7ff);
+      transition: width 0.4s ease;
+    }
+
+    .chaos {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 0, 170, 0.3), transparent 20%),
+        radial-gradient(circle at 80% 25%, rgba(0, 247, 255, 0.28), transparent 20%),
+        radial-gradient(circle at 50% 80%, rgba(255, 234, 0, 0.22), transparent 20%),
+        linear-gradient(135deg, #17001f, #3a003d, #001d40, #111);
+      color: white;
+      animation: bgShift 5s infinite alternate;
+    }
+
+    @keyframes bgShift {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(28deg); }
+    }
+
+    .chaos .card {
+      background: rgba(255,255,255,0.08);
+      color: white;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.14);
+      transform: scale(1.03) rotate(-1deg);
+    }
+
+    .chaos .badge {
+      background: #fff200;
+      color: #111;
+      box-shadow: 0 0 22px rgba(255,242,0,0.35);
+    }
+
+    .chaos h1 {
+      text-shadow:
+        4px 4px 0 #ff00bf,
+        -4px -4px 0 #00ebff;
+      animation: wobble 1.4s infinite ease-in-out;
+    }
+
+    @keyframes wobble {
+      0%,100% { transform: rotate(-1deg) scale(1); }
+      50% { transform: rotate(1deg) scale(1.03); }
+    }
+
+    .chaos .status {
+      color: #ffe96a;
+      font-weight: 800;
+    }
+
+    .chaos .bar {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.1);
+    }
+
+    .chaos .fill {
+      background: linear-gradient(90deg, #ff006a, #ffed00, #00f0ff);
+    }
+
+    .sticker {
+      position: fixed;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-weight: 900;
+      color: white;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+
+    .chaos .sticker { opacity: 1; }
+
+    .s1 { top: 40px; left: 30px; transform: rotate(-8deg); }
+    .s2 { top: 80px; right: 40px; transform: rotate(10deg); }
+    .s3 { bottom: 100px; left: 50px; transform: rotate(-6deg); }
+    .s4 { bottom: 120px; right: 60px; transform: rotate(7deg); }
+
+    .marquee {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #000;
+      color: #fff200;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      z-index: 20;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      border-top: 2px solid rgba(255,255,255,0.12);
+    }
+
+    .chaos .marquee { opacity: 1; }
+
+    .marquee span {
+      display: inline-block;
+      padding: 12px 0;
+      padding-left: 100%;
+      animation: scrollText 11s linear infinite;
+    }
+
+    @keyframes scrollText {
+      from { transform: translateX(0); }
+      to { transform: translateX(-100%); }
+    }
+
+    .popup {
+      position: fixed;
+      background: white;
+      color: #111;
+      border: 3px solid #111;
+      border-radius: 16px;
+      padding: 14px 16px;
+      min-width: 220px;
+      max-width: 280px;
+      font-weight: 800;
+      box-shadow: 8px 8px 0 #111;
+      z-index: 50;
+      animation: popIn 0.15s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.65); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup small {
+      display: block;
+      margin-top: 8px;
+      font-weight: 600;
+      opacity: 0.75;
+    }
+
+    #dvd {
+      position: fixed;
+      left: 20px;
+      top: 100px;
+      width: 100px;
+      height: 48px;
+      border-radius: 14px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: white;
+      background: linear-gradient(135deg, #ff005d, #ff9900);
+      z-index: 15;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.32);
+      user-select: none;
+    }
+
+    .chaos #dvd { display: flex; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="sticker s1">TOTALLY NORMAL</div>
+    <div class="sticker s2">NOT SUSPICIOUS</div>
+    <div class="sticker s3">100% PROFESSIONAL</div>
+    <div class="sticker s4">TRUST THE PROCESS</div>
+
+    <div class="card">
+      <div class="badge" id="badge">Official Landing Page</div>
+      <h1 id="title">Welcome</h1>
+      <p id="desc">
+        Thank you for visiting this highly professional website.
+        Please wait while we prepare an extremely important experience.
+      </p>
+
+      <div class="status" id="status">Preparing content...</div>
+      <div class="bar">
+        <div class="fill" id="fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dvd">DVD</div>
+
+  <div class="marquee">
+    <span>L BOZO • SYSTEM UPDATE COMPLETE • CHAOS MODE ENABLED • ABSOLUTELY UNNECESSARY • WELCOME TO THE CIRCUS •</span>
+  </div>
+
+  <script>
+    const fill = document.getElementById("fill");
+    const status = document.getElementById("status");
+    const title = document.getElementById("title");
+    const desc = document.getElementById("desc");
+    const badge = document.getElementById("badge");
+
+    const loadingSteps = [
+      "Preparing content...",
+      "Verifying professionalism...",
+      "Checking vibes...",
+      "Loading dramatic reveal...",
+      "Finalizing nonsense..."
+    ];
+
+    let pct = 0;
+    let step = 0;
+
+    const loadTimer = setInterval(() => {
+      pct += 20;
+      fill.style.width = pct + "%";
+      status.textContent = loadingSteps[Math.min(step, loadingSteps.length - 1)];
+      step++;
+
+      if (pct >= 100) {
+        clearInterval(loadTimer);
+      }
+    }, 1000);
+
+    setTimeout(() => {
+      document.body.classList.add("chaos");
+      badge.textContent = "CHAOS MODE";
+      title.textContent = "L BOZO";
+      desc.textContent = "You have reached the final form of this very serious website.";
+      status.textContent = "Reveal successful.";
+      spawnPopups();
+      setInterval(spawnPopups, 2200);
+      animateDVD();
+    }, 5000);
+
+    function spawnPopups() {
+      const messages = [
+        "Important update: L BOZO",
+        "Alert: skill issue detected",
+        "System status: unbelievably cooked",
+        "Congratulations. Nothing was achieved.",
+        "Critical warning: vibes compromised",
+        "This page has judged you"
+      ];
+
+      for (let i = 0; i < 3; i++) {
+        const popup = document.createElement("div");
+        popup.className = "popup";
+        popup.style.left = Math.random() * (window.innerWidth - 290) + "px";
+        popup.style.top = 60 + Math.random() * (window.innerHeight - 220) + "px";
+        popup.innerHTML = `${messages[Math.floor(Math.random() * messages.length)]}<small>pressing OK changes nothing</small>`;
+        document.body.appendChild(popup);
+
+        setTimeout(() => popup.remove(), 2500);
+      }
+    }
+
+    const dvd = document.getElementById("dvd");
+    let x = 20, y = 100, dx = 2.4, dy = 2.1, started = false;
+
+    function animateDVD() {
+      if (started) return;
+      started = true;
+
+      function frame() {
+        const maxX = window.innerWidth - dvd.offsetWidth;
+        const maxY = window.innerHeight - dvd.offsetHeight - 44;
+
+        x += dx;
+        y += dy;
+
+        if (x <= 0 || x >= maxX) dx *= -1;
+        if (y <= 0 || y >= maxY) dy *= -1;
+
+        dvd.style.left = x + "px";
+        dvd.style.top = y + "px";
+        requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    }
+  </script>
+</body>
+</html>
